@@ -1,8 +1,8 @@
 const mongoose=require('mongoose')
 const userSchema=new mongoose.Schema({
-    name:String,
+    // name:String,
     email:String,
     password:String,
-    phoneno:Number
+    // phoneno:Number
 })
 module.exports=mongoose.model('userdetails',userSchema)

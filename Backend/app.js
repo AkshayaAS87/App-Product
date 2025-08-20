@@ -4,6 +4,7 @@ require('dotenv').config()
 const port=process.env.port
 const cors=require('cors')
 app.use(cors())
+const jwt=require('jsonwebtoken')
 app.use(express.json())
 app.use(express.urlencoded({extended:true}))
 

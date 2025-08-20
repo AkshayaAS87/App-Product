@@ -12,23 +12,30 @@ const Login = () => {
         name:'',
         password:'',
         email:'',
-        phoneno:'',
+        phoneno:''
 })
 const navigate=useNavigate()
 function capValue(e){
     e.preventDefault();
-    axios.post()
+    axios.post('http://localhost:4800/user/login',form)
     .then((res)=>{
-      console.log('form submitted',form)
-      alert(res.data.message);
-      if(res.data.message==='login successfull'){
-        navigate('/route')
+      // console.log('form submitted',res.data)
+      // // alert(res.data.message);
+      // // if(res.data.message==='login successfull'){
+      // //   navigate('/route')
+      // // }
+      // alert('login successfully')
+      // navigate('/')
+      alert(res.data.message)
+      if(res.data.usertoken){
+        localStorage.setItem('token',res.data.usertoken)
+        navigate('/')
       }
     })
     .catch((err)=>{
       console.error(err);
       alert("invalid credentials or server error")
-      navigate('/')
+      navigate('/login')
     })
   
 }
@@ -37,15 +44,23 @@ function capValue(e){
       <h2 style={{marginLeft:'40%',color:'darkviolet'}}>LOGIN</h2>
       <Box
       component="form"
+      onSubmit={capValue}
       sx={{ '& > :not(style)': { m: 1, width: '45ch',  marginLeft:'30%',} }}
       noValidate
       autoComplete="off"
     >
-      <TextField id="outlined-basic" label="name" variant="outlined"  /><br />
-      <TextField id="outlined-basic" label="password" variant="outlined" /><br />
-      <TextField id="outlined-basic" label="email" variant="outlined" /><br />
-      <TextField id="outlined-basic" label="phoneno" variant="outlined" /><br />
-      <Button variant="contained" style={{backgroundColor:'darkviolet'}}>Login</Button>
+      <TextField id="outlined-basic"
+       label="email"
+        variant="outlined"
+        value={form.email}
+        onChange={(e)=>setForm({...form,email:e.target.value})} /><br />
+        <TextField id="outlined-basic" 
+      label="password" 
+      variant="outlined"
+      value={form.password}
+      onChange={(e)=>setForm({...form,password:e.target.value})} /><br />
+      
+       <Button variant="contained" type='submit' style={{backgroundColor:'darkviolet'}}>Login</Button>
 
       
     </Box>

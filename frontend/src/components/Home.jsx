@@ -6,9 +6,12 @@ import CardMedia from '@mui/material/CardMedia';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import axios from 'axios';
+import { useLocation, useNavigate } from 'react-router-dom';
+import axiosInstance from '../axiosinterceptot';
 
 
 const Home = () => {
+  const token=localStorage.getItem('token')
 //   const products=[{productTitle:'colgate',
 //     productDescription:'Colgate is a well-known brand primarily associated with oral hygiene products, including toothpaste, toothbrushes, and mouthwash. It is owned by Colgate-Palmolive, an American multinational company.',
 //     status:'avaliable',
@@ -38,6 +41,24 @@ const[products,setProducts]=useState([]);
      console.log(err)
     })
   },[])
+  let deleteProduct=(id)=>{
+    axiosInstance.delete('http://localhost:4800/route/delete/'+id)
+    .then((res)=>{
+      window.location.reload()
+    })
+    .catch((err)=>{
+      console.error(err)
+    })
+  }
+  //function for updation
+  const navigate=useNavigate()
+  let updateProduct=(Blog)=>{
+    navigate('/add',{state:{Blog}})
+  }
+  //to track the current location
+    
+    
+
   return (
     <div style={{display:'flex',flexWrap:'wrap',gap:'50px',margin:20}}>
       {products.map((product)=>(
@@ -58,7 +79,12 @@ const[products,setProducts]=useState([]);
         <Typography>{product.status}</Typography>
       </CardContent>
       <CardActions>
-        <Button size="small">Share</Button>
+        {token &&(
+          <>
+        <Button size="small" onClick={()=>deleteProduct(product._id)}>Delete</Button>
+        <Button size="small" onClick={()=>updateProduct(product)}>update</Button>
+        </>
+        )}
         <Button size="small">Learn More</Button>
       </CardActions>
     </Card>
